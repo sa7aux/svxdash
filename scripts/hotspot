@@ -1,0 +1,17 @@
+#!/bin/bash
+# Based on Analog-HotSPOT-SVXLink by RF.Guru,
+# https://github.com/Guru-RF/Analog-HotSPOT-SVXLink
+# Changed for svxspot by Bjorne Jonsen, SA7AUX, 2026. Licence: GPL 3.
+# Set up the SA818 radio module. The values are in /etc/svxspot/radio.conf.
+
+CONF=/etc/svxspot/radio.conf
+. "$CONF" || { echo "hotspot: cannot read $CONF, radio module left as it is" >&2; exit 1; }
+
+for v in RADIO_PORT RADIO_FREQUENCY RADIO_BW RADIO_SQUELCH RADIO_EMPHASIS \
+	RADIO_HIGHPASS RADIO_LOWPASS RADIO_VOLUME; do
+	[ -n "${!v}" ] || { echo "hotspot: $v is not set in $CONF, radio module left as it is" >&2; exit 1; }
+done
+
+sa818 --port "$RADIO_PORT" radio --bw "$RADIO_BW" --frequency "$RADIO_FREQUENCY" ${RADIO_CTCSS:+--ctcss "$RADIO_CTCSS"} --squelch "$RADIO_SQUELCH"
+sa818 --port "$RADIO_PORT" filters --emphasis "$RADIO_EMPHASIS" --highpass "$RADIO_HIGHPASS" --lowpass "$RADIO_LOWPASS"
+sa818 --port "$RADIO_PORT" volume --level "$RADIO_VOLUME"
