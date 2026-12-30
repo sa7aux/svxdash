@@ -1,0 +1,84 @@
+#!/bin/bash
+# Based on Analog-HotSPOT-SVXLink by RF.Guru,
+# https://github.com/Guru-RF/Analog-HotSPOT-SVXLink
+# Changed for svxspot by Bjorne Jonsen, SA7AUX, 2026. Licence: GPL 3.
+TERM=xterm-256color
+
+gum style --border normal --margin "1" --padding "1 2" --border-foreground "#04B575" "$(gum style --foreground 3 'RF.')Guru $(gum style --foreground 3 '-') Hotspot Volume"
+
+run() {
+  exec=$1
+  printf "\x1b[38;5;104m --> ${exec}\x1b[39m\n"
+  eval ${exec}
+}
+
+say () {
+  say=$1
+  printf "\x1b[38;5;220m${say}\x1b[38;5;255m\n"
+}
+
+# Codec-aware: TLV320AIC3204 (REV 6+) uses `PCM` for playback and
+# `PGA Level` for capture (both ALSA %), WM8960 (older boards) uses
+# `Headphone` and `Capture`. hotspot-audio-detect returns which is
+# fitted; /usr/sbin/hotspot_volume uses the matching amixer set.
+AUDIO_CODEC=$(/usr/local/bin/hotspot-audio-detect 2>/dev/null || echo UNKNOWN)
+if [[ "${AUDIO_CODEC}" == "UNKNOWN" ]]; then
+  say "WARNING: no known audio codec detected — assuming WM8960 for backwards compat"
+  AUDIO_CODEC="WM8960"
+fi
+say "Audio codec: ${AUDIO_CODEC}"
+
+# The levels; /usr/sbin/hotspot_volume reads them
+CONF=/etc/svxspot/audio.conf
+[[ -w "$CONF" ]] || { say "Cannot write $CONF, run this as root"; exit 1; }
+. "$CONF"
+OLDAFVOL=${AFVOL}
+OLDRFVOL=${RFVOL}
+
+# set_value KEY VALUE - in $CONF, written in place (it is mounted from /data)
+set_value() {
+  local new
+  new=$(sed "s|^$1=.*|$1=$2|" "$CONF") && [[ -n "${new}" ]] || return 1
+  grep -q "^$1=" <<<"${new}" || new+=$'\n'"$1=$2"
+  printf '%s\n' "${new}" > "$CONF" && sync
+}
+
+# AFVOL / RFVOL defaults are codec-specific — TLV320's PGA stage
+# runs hot (~31 dB per 65%), so RX wants to stay low (20%) while TX
+# benefits from more headroom (85%). WM8960 keeps its historical
+# 77/19 defaults.
+if [[ "${AUDIO_CODEC}" == "TLV320AIC3204" ]]; then
+  AFDEFAULT=85
+  RFDEFAULT=20
+else
+  AFDEFAULT=77
+  RFDEFAULT=19
+fi
+
+gum style --foreground "#04B575" "Enter AF output volume [50-99] (default ${AFDEFAULT}):"
+AFVOL=$(gum input --value "${OLDAFVOL:-${AFDEFAULT}}")
+# Defensive: gum can print an error string to stdout when it can't
+# open a TTY (running headless, in a CI shell, etc.) and that string
+# would otherwise land in audio.conf as a bogus amixer value. Insist on a bare integer.
+if ! [[ "${AFVOL}" =~ ^[0-9]+$ ]]; then
+  AFVOL=${AFDEFAULT}
+fi
+gum style --foreground 212 "${AFVOL}"
+
+# Range hint differs per codec. TLV320's PGA Level is 0-100% (ALSA).
+# WM8960's Capture is 0-100% too but the useful range was narrower.
+if [[ "${AUDIO_CODEC}" == "TLV320AIC3204" ]]; then
+  gum style --foreground "#04B575" "Enter RF input volume [0-100] (default ${RFDEFAULT}):"
+else
+  gum style --foreground "#04B575" "Enter RF input volume [17-23] (default ${RFDEFAULT}):"
+fi
+RFVOL=$(gum input --value "${OLDRFVOL:-${RFDEFAULT}}")
+if ! [[ "${RFVOL}" =~ ^[0-9]+$ ]]; then
+  RFVOL=${RFDEFAULT}
+fi
+gum style --foreground 212 "${RFVOL}"
+
+say "Configuring hotspot volume (${AUDIO_CODEC})"
+set_value AFVOL "${AFVOL}" && set_value RFVOL "${RFVOL}" || { say "Could not write $CONF"; exit 1; }
+
+run "/usr/sbin/hotspot_volume > /dev/null 2>&1"
