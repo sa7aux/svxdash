@@ -1,0 +1,43 @@
+#!/sbin/openrc-run
+# Based on Analog-HotSPOT-SVXLink by RF.Guru,
+# https://github.com/Guru-RF/Analog-HotSPOT-SVXLink
+# Changed for svxspot by Bjorne Jonsen, SA7AUX, 2026. Licence: GPL 3.
+# OpenRC version of rf.guru Analog-HotSPOT-SVXLink svxlink.service
+# (as on the Debian node): same ExecStartPre steps, same pipeline.
+description="SvxLink repeater control software"
+
+supervisor=supervise-daemon
+command=/usr/sbin/svxlink-pipeline
+directory=/etc/svxlink
+respawn_delay=5
+rc_ulimit="-c unlimited"
+
+depend() {
+	need net localmount
+	after wm8960-soundcard ntpd syslog
+}
+
+start_pre() {
+	set -a; . /etc/default/svxlink; set +a
+	# a new node is silent until somebody has chosen a callsign
+	if ! grep -q '^CALLSIGN=.' "${CFGFILE}"; then
+		: >/run/svxlink.unset
+		eerror "No callsign in ${CFGFILE}"
+		return 1
+	fi
+	rm -f /run/svxlink.unset
+	rm -f /tmp/state
+	touch "${LOGFILE}"
+	chown "${RUNASUSER}" "${LOGFILE}"
+	chown -R "${RUNASUSER}:${RUNASUSER}" /var/lib/svxlink
+	/usr/sbin/svxlink_checkalsa || true
+	/usr/sbin/hotspot || true
+	/usr/sbin/hotspot_volume || true
+	return 0
+}
+
+reload() {
+	ebegin "Reloading svxlink"
+	pkill -HUP -u svxlink -x svxlink
+	eend $?
+}
