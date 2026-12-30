@@ -1,0 +1,47 @@
+#!/bin/bash
+# Based on Analog-HotSPOT-SVXLink by RF.Guru,
+# https://github.com/Guru-RF/Analog-HotSPOT-SVXLink
+# Changed for svxspot by Bjorne Jonsen, SA7AUX, 2026. Licence: GPL 3.
+TERM=xterm-256color
+
+run() {
+  exec=$1
+  printf "\x1b[38;5;104m --> ${exec}\x1b[39m\n"
+  eval ${exec}
+}
+
+say () {
+  say=$1
+  printf "\x1b[38;5;220m${say}\x1b[38;5;255m\n"
+}
+
+# The radio settings; /usr/sbin/hotspot reads them
+CONF=/etc/svxspot/radio.conf
+[[ -w "$CONF" ]] || { say "Cannot write $CONF, run this as root"; exit 1; }
+. "$CONF"
+
+# set_value KEY VALUE - in $CONF, written in place (it is mounted from /data)
+set_value() {
+  local new
+  new=$(sed "s|^$1=.*|$1=$2|" "$CONF") && [[ -n "${new}" ]] || return 1
+  grep -q "^$1=" <<<"${new}" || new+=$'\n'"$1=$2"
+  printf '%s\n' "${new}" > "$CONF" && sync
+}
+
+gum style --border normal --margin "1" --padding "1 2" \
+  --border-foreground "#04B575" \
+  "$(gum style --foreground 3 'RF.')Guru $(gum style --foreground 3 '-') Hotspot Frequency"
+
+gum style --foreground "#04B575" "Frequency:"
+FREQ=$(gum input --value "${RADIO_FREQUENCY}")
+
+gum style --foreground 212 "${FREQ}"
+
+if ! [[ "${FREQ}" =~ ^[0-9]{3}(\.[0-9]{1,4})?$ ]]; then
+  say "Not a frequency in MHz (for example 433.100), nothing changed"
+  exit 1
+fi
+
+say "Configuring hotspot"
+set_value RADIO_FREQUENCY "${FREQ}" || { say "Could not write $CONF"; exit 1; }
+run "/usr/sbin/hotspot"
