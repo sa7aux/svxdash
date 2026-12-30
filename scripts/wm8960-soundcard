@@ -1,0 +1,29 @@
+#!/sbin/openrc-run
+# Based on Analog-HotSPOT-SVXLink by RF.Guru,
+# https://github.com/Guru-RF/Analog-HotSPOT-SVXLink
+# Changed for svxspot by Bjorne Jonsen, SA7AUX, 2026. Licence: GPL 3.
+# OpenRC version of Waveshare's wm8960-soundcard.service (/usr/bin/wm8960-soundcard)
+# as used by rf.guru Analog-HotSPOT-SVXLink: link asound.conf + asound.state, alsactl restore.
+# The overlay itself is loaded at boot from /boot/usercfg.txt (dtoverlay=wm8960-soundcard).
+description="WM8960 sound card: asound.conf, asound.state, alsactl restore"
+
+depend() {
+	need modules
+	before svxlink remotetrx
+}
+
+start() {
+	ebegin "Setting up wm8960-soundcard"
+	modprobe i2c-dev 2>/dev/null
+	i=0
+	while [ $i -lt 30 ] && ! grep -q wm8960soundcard /proc/asound/cards 2>/dev/null; do
+		sleep 1; i=$((i+1))
+	done
+	ln -sf /etc/wm8960-soundcard/asound.conf /etc/asound.conf
+	mkdir -p /var/lib/alsa
+	ln -sf /etc/wm8960-soundcard/wm8960_asound.state /var/lib/alsa/asound.state
+	# like Waveshare's script: alsactl restore; exit 0 (it returns non-zero when
+	# there is no UCM profile for simple-card, but the restore itself is done)
+	alsactl restore >/dev/null 2>&1
+	eend 0
+}
