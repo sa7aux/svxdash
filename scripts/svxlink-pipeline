@@ -1,0 +1,27 @@
+#!/bin/sh
+# Based on Analog-HotSPOT-SVXLink by RF.Guru,
+# https://github.com/Guru-RF/Analog-HotSPOT-SVXLink
+# Changed for svxspot by Bjorne Jonsen, SA7AUX, 2026. Licence: GPL 3.
+# ExecStart of rf.guru's svxlink.service, for OpenRC (supervise-daemon):
+#   nc -lk 127.0.0.1 10000 | svxlink --config --runasuser | hotspot_logger
+# Errors (stderr) go to the log too.
+# Like systemd's EnvironmentFile, every variable in /etc/default/svxlink
+# is exported to svxlink (LADSPA_PATH, ASYNC_AUDIO_*).
+set -a
+. /etc/default/svxlink
+# where the sound filters have their settings
+SVXAUDIO_CONF=$(. /etc/svxspot/dash.conf && echo "$SOUND_CONF")
+SVXAUDIO_LIVE=$(. /etc/svxspot/dash.conf && echo "$SOUND_LIVE")
+set +a
+cd /etc/svxlink || exit 1
+# Stopping the service stops the whole pipeline (nc, svxlink, hotspot_logger).
+trap 'trap - TERM INT; kill 0' TERM INT
+/usr/bin/nc -lk 127.0.0.1 10000 | {
+	/usr/bin/svxlink --config="${CFGFILE}" --runasuser="${RUNASUSER}" 2>&1
+	rc=$?
+	# without this nc would go on, and nobody would start svxlink again
+	echo "svxlink has ended ($rc)"
+	sleep 1
+	kill 0
+} | /usr/sbin/hotspot_logger "${LOGFILE}" &
+wait
