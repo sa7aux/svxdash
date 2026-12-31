@@ -1,7 +1,7 @@
 #!/bin/bash
 # Based on Analog-HotSPOT-SVXLink by RF.Guru,
 # https://github.com/Guru-RF/Analog-HotSPOT-SVXLink
-# Changed for svxspot by Bjorne Jonsen, SA7AUX, 2026. Licence: GPL 3.
+# Changed for svxdash by Bjorne Jonsen, SA7AUX, 2026. Licence: GPL 3.
 # Apply audio levels + one-time codec routing/mute setup.
 #
 # hotspot-config regenerates this file with the user-chosen AFVOL/RFVOL
@@ -15,7 +15,7 @@
 # RFVOL = capture level (audio FROM the sa818 speaker — RX side)
 
 # The levels: AFVOL and RFVOL
-[ -r /etc/svxspot/audio.conf ] && . /etc/svxspot/audio.conf
+[ -r /etc/svxdash/audio.conf ] && . /etc/svxdash/audio.conf
 # or as arguments, to try them without saving: hotspot_volume AFVOL RFVOL
 [ $# = 2 ] && AFVOL=$1 RFVOL=$2
 
