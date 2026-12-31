@@ -1,7 +1,7 @@
 #!/bin/bash
 # Based on Analog-HotSPOT-SVXLink by RF.Guru,
 # https://github.com/Guru-RF/Analog-HotSPOT-SVXLink
-# Changed for svxspot by Bjorne Jonsen, SA7AUX, 2026. Licence: GPL 3.
+# Changed for svxdash by Bjorne Jonsen, SA7AUX, 2026. Licence: GPL 3.
 TERM=xterm-256color
 
 gum style --border normal --margin "1" --padding "1 2" --border-foreground "#04B575" "$(gum style --foreground 3 'RF.')Guru $(gum style --foreground 3 '-') Hotspot Volume"
@@ -29,7 +29,7 @@ fi
 say "Audio codec: ${AUDIO_CODEC}"
 
 # The levels; /usr/sbin/hotspot_volume reads them
-CONF=/etc/svxspot/audio.conf
+CONF=/etc/svxdash/audio.conf
 [[ -w "$CONF" ]] || { say "Cannot write $CONF, run this as root"; exit 1; }
 . "$CONF"
 OLDAFVOL=${AFVOL}
