@@ -44,7 +44,7 @@ The image is small (about 1.8 GB) and **grows to fill the whole card by itself**
 
 > If your callsign is brand new to the reflector, it may wait until the reflector's owner approves its certificate — it connects by itself once that is done.
 
-That is it. Later you can open the dashboard any time to change settings, watch who is on air, update the software (**Admin → Updates**), add more dashboard logins or turn on SSH (**Security**).
+That is it. Later you can open the dashboard any time to change settings, watch who is on air, update the software (**Admin → Updates**), or add more dashboard logins (**Security**). SSH has the same login as the dashboard: user `svxlink` and the password you chose.
 
 ## How updates work
 
