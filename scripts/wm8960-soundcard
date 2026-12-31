@@ -1,7 +1,7 @@
 #!/sbin/openrc-run
 # Based on Analog-HotSPOT-SVXLink by RF.Guru,
 # https://github.com/Guru-RF/Analog-HotSPOT-SVXLink
-# Changed for svxspot by Bjorne Jonsen, SA7AUX, 2026. Licence: GPL 3.
+# Changed for svxdash by Bjorne Jonsen, SA7AUX, 2026. Licence: GPL 3.
 # OpenRC version of Waveshare's wm8960-soundcard.service (/usr/bin/wm8960-soundcard)
 # as used by rf.guru Analog-HotSPOT-SVXLink: link asound.conf + asound.state, alsactl restore.
 # The overlay itself is loaded at boot from /boot/usercfg.txt (dtoverlay=wm8960-soundcard).
