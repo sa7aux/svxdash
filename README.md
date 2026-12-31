@@ -12,7 +12,7 @@ The image is small (about 1.8 GB) and **grows to fill the whole card by itself**
 
 **1. Download the image.** Go to [Releases](../../releases) and download the file named
 
-> `svxspot-alpine-<version>-aarch64.img.xz`
+> `svxdash-alpine-<version>-aarch64.img.xz`
 
 (the newest version). You do not need to unzip it. The `.sha256` file next to it is only to check the download if you want to.
 
@@ -21,7 +21,7 @@ The image is small (about 1.8 GB) and **grows to fill the whole card by itself**
    1. Put the card in the reader.
    2. Open Raspberry Pi Imager.
    3. **Choose device** → your Raspberry Pi model (or skip it).
-   4. **Choose OS** → scroll to the bottom → **Use custom** → pick the `svxspot-alpine-…img.xz` file you downloaded.
+   4. **Choose OS** → scroll to the bottom → **Use custom** → pick the `svxdash-alpine-…img.xz` file you downloaded.
    5. **Choose storage** → your card. *(Be careful to pick the card, not your own hard drive.)*
    6. **Next**. If it asks about OS customisation, choose **No, write as it is / Edit settings → nothing** — do not change anything.
    7. **Write** and wait. Done.
@@ -32,7 +32,7 @@ The image is small (about 1.8 GB) and **grows to fill the whole card by itself**
 
    1. Take the card out of the reader, put it in the Raspberry Pi, connect the SVXSpot board, and plug in power.
    2. Wait a minute or two the first time — it grows the card and gets ready.
-   3. On a computer or phone **on the same network**, open the node in a browser: try **`https://svxspot/`**, or the IP address your router shows for the new device.
+   3. On a computer or phone **on the same network**, open the node in a browser: try **`https://svxdash/`**, or the IP address your router shows for the new device.
    4. Your browser will warn that the certificate is not trusted (that is normal — the node makes its own). Click **Advanced → continue** to the page.
    5. Log in: user **`svxlink`**, password **`raspberry`**.
 
@@ -61,7 +61,7 @@ The update files are signed and encrypted, and are only of use to a SVXDash node
 ```sh
 # find the card's device first (e.g. /dev/sdX or /dev/mmcblk0) and be certain it is the card
 lsblk
-xzcat svxspot-alpine-<version>-aarch64.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xzcat svxdash-alpine-<version>-aarch64.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 sync
 ```
 Writing to the wrong device destroys that disk, so check `lsblk` twice.
@@ -90,7 +90,7 @@ Imagen är liten (cirka 1,8 GB) och **växer till att fylla hela kortet av sig s
 
 **1. Ladda ner imagen.** Gå till [Releases](../../releases) och ladda ner filen som heter
 
-> `svxspot-alpine-<version>-aarch64.img.xz`
+> `svxdash-alpine-<version>-aarch64.img.xz`
 
 (den nyaste versionen). Du behöver inte packa upp den. Filen `.sha256` bredvid är bara till för att kontrollera nedladdningen om du vill.
 
@@ -99,7 +99,7 @@ Imagen är liten (cirka 1,8 GB) och **växer till att fylla hela kortet av sig s
    1. Sätt i kortet i kortläsaren.
    2. Öppna Raspberry Pi Imager.
    3. **Choose device** → din Raspberry Pi-modell (eller hoppa över).
-   4. **Choose OS** → scrolla längst ner → **Use custom** → välj filen `svxspot-alpine-…img.xz` du laddade ner.
+   4. **Choose OS** → scrolla längst ner → **Use custom** → välj filen `svxdash-alpine-…img.xz` du laddade ner.
    5. **Choose storage** → ditt kort. *(Var noga med att välja kortet, inte din egen hårddisk.)*
    6. **Next**. Om den frågar om OS-anpassning, välj **No, write as it is / Edit settings → ingenting** — ändra ingenting.
    7. **Write** och vänta. Klart.
@@ -110,7 +110,7 @@ Imagen är liten (cirka 1,8 GB) och **växer till att fylla hela kortet av sig s
 
    1. Ta ut kortet ur läsaren, sätt det i Raspberry Pi:n, anslut SVXSpot-kortet och sätt i strömmen.
    2. Vänta en minut eller två första gången — den växer kortet och gör sig klar.
-   3. På en dator eller telefon **i samma nätverk**, öppna noden i en webbläsare: prova **`https://svxspot/`**, eller IP-adressen som din router visar för den nya enheten.
+   3. På en dator eller telefon **i samma nätverk**, öppna noden i en webbläsare: prova **`https://svxdash/`**, eller IP-adressen som din router visar för den nya enheten.
    4. Webbläsaren varnar för att certifikatet inte är betrott (det är normalt — noden gör sitt eget). Klicka **Avancerat → fortsätt** till sidan.
    5. Logga in: användare **`svxlink`**, lösenord **`raspberry`**.
 
@@ -139,7 +139,7 @@ Uppdateringsfilerna är signerade och krypterade, och är bara användbara för 
 ```sh
 # ta först reda på kortets enhet (t.ex. /dev/sdX eller /dev/mmcblk0) och var helt säker på att det är kortet
 lsblk
-xzcat svxspot-alpine-<version>-aarch64.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+xzcat svxdash-alpine-<version>-aarch64.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
 sync
 ```
 Att skriva till fel enhet förstör den disken, så kontrollera `lsblk` två gånger.
