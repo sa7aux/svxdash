@@ -1,7 +1,7 @@
 #!/bin/bash
 # Based on Analog-HotSPOT-SVXLink by RF.Guru,
 # https://github.com/Guru-RF/Analog-HotSPOT-SVXLink
-# Changed for svxspot by Bjorne Jonsen, SA7AUX, 2026. Licence: GPL 3.
+# Changed for svxdash by Bjorne Jonsen, SA7AUX, 2026. Licence: GPL 3.
 TERM=xterm-256color
 
 run() {
@@ -16,7 +16,7 @@ say () {
 }
 
 # The radio settings; /usr/sbin/hotspot reads them
-CONF=/etc/svxspot/radio.conf
+CONF=/etc/svxdash/radio.conf
 [[ -w "$CONF" ]] || { say "Cannot write $CONF, run this as root"; exit 1; }
 . "$CONF"
 
