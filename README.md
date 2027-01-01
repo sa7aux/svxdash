@@ -80,6 +80,10 @@ The voice is what SvxLink says on the air. English and Swedish are on the node a
 
 Do you know of a voice that is missing? Tell us under [Issues](../../issues).
 
+## EchoLink
+
+**[Step by step: turn it on, forward the ports, and what to do behind CGNAT](ECHOLINK.md)**
+
 ## How updates work
 
 A node checks here by itself. When there is a new version, **Admin → Updates** shows it, and you install it with one click. If a new version fails to start, the node automatically goes back to the previous one.
@@ -191,6 +195,10 @@ Rösten är det som SvxLink säger i luften. Engelska och svenska finns redan p�
 | [Spanska, EA5GVK](https://github.com/ea5gvk/es_ES) | `es_ES` | ingen angiven |
 
 Känner du till en röst som saknas? Berätta under [Issues](../../issues).
+
+## EchoLink
+
+**[Steg för steg: slå på det, vidarebefordra portarna, och vad du gör bakom CGNAT](ECHOLINK.md#echolink-steg-för-steg)**
 
 ## Så fungerar uppdateringar
 
