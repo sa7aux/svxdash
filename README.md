@@ -50,6 +50,8 @@ That is it. Later you can open the dashboard any time to change settings, watch 
 
 The voice is what SvxLink says on the air. English and Swedish are on the node already.
 
+**[Step by step: get a voice, use your own sounds, or translate the dashboard](LANGUAGES.md)**
+
 **Ready to use.** Press the name to download the file. Do not unpack it. Upload it in the dashboard on the page **Appearance**, under **Voice of SvxLink**.
 
 | Voice | Made by | Licence |
@@ -159,6 +161,8 @@ Det var allt. Sedan kan du öppna dashboarden när som helst för att ändra ins
 ## Röster på andra språk
 
 Rösten är det som SvxLink säger i luften. Engelska och svenska finns redan på noden.
+
+**[Steg för steg: hämta en röst, använd egna ljud eller översätt dashboarden](LANGUAGES.md#språk-och-röster)**
 
 **Färdiga att använda.** Tryck på namnet för att ladda ner filen. Packa inte upp den. Ladda upp den i dashboarden på sidan **Utseende**, under **SvxLinks röst**.
 
