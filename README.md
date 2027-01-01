@@ -46,6 +46,38 @@ The image is small (about 1.8 GB) and **grows to fill the whole card by itself**
 
 That is it. Later you can open the dashboard any time to change settings, watch who is on air, update the software (**Admin → Updates**), or add more dashboard logins (**Security**). SSH has the same login as the dashboard: user `svxlink` and the password you chose.
 
+## Voices in other languages
+
+The voice is what SvxLink says on the air. English and Swedish are on the node already.
+
+**Ready to use.** Press the name to download the file. Do not unpack it. Upload it in the dashboard on the page **Appearance**, under **Voice of SvxLink**.
+
+| Voice | Made by | Licence |
+|---|---|---|
+| [English (US), Heather](https://github.com/sa7aux/svxdash/releases/download/voices/en_US.zip) | [sm0svx](https://github.com/sm0svx/svxlink-sounds-en_US-heather) | GPL-2.0 |
+| [English (US), Laura](https://github.com/sa7aux/svxdash/releases/download/voices/en_US-laura.zip) | [OpenRepeater](https://github.com/OpenRepeater/svxlink-sounds-en_US-laura) | GPL-2.0 |
+| [Italian, Chiara](https://github.com/sa7aux/svxdash/releases/download/voices/it_IT.zip) | [dl1hrc](https://github.com/dl1hrc/svxlink-sounds-it_IT-chiara) | Free to use for SvxLink users |
+| [Portuguese](https://github.com/sa7aux/svxdash/releases/download/voices/pt_PT.zip) | [HamTetra-CT](https://github.com/HamTetra-CT/svxlink-pt_PT) | GPL-3.0 |
+| [Russian, Milana](https://github.com/sa7aux/svxdash/releases/download/voices/ru_RU.zip) | [circool](https://github.com/circool/svxlink-sounds-ru_RU-milana) | MIT |
+| [Swedish, Elin](https://github.com/sa7aux/svxdash/releases/download/voices/sv_SE.zip) | [sm0svx](https://github.com/sm0svx/svxlink-sounds-sv_SE-elin) | GPL-2.0 |
+
+**More voices.** These are on the pages of those who made them, and their terms apply. Press **Code → Download ZIP** there and upload the file as it is. This needs SVXDash 2027.01.01.13 or newer.
+
+| Voice | Code | Licence |
+|---|---|---|
+| [Brazilian Portuguese, few sounds](https://github.com/py1tcm/svxlink-sounds-pt_BR-Francisca) | `pt_BR` | none stated |
+| [English (Australia), Natasha](https://github.com/f5vmr/en_AU) | `en_AU` | GPL-2.0 |
+| [French, Agnès](https://github.com/F8ASB/fr_FR_Agnes) | `fr_FR` | none stated |
+| [French, Canada](https://github.com/RadioamateursduFjord/svxlink-sounds-qc_QC) | `fr_CA` | none stated |
+| [German, Kerryl](https://github.com/SP0DZ/hotspot.fm-germany.sounds) | `de_DE` | restricted, the maker asks for a QSL card |
+| [German, Petra](https://github.com/dl1hrc/svxlink-sounds-de_DE-petra) | `de_DE` | only if you own Linguatec Voice Reader |
+| [Italian](https://github.com/IU4QRW/svxlink-sounds-it_IT) | `it_IT` | none stated |
+| [Polish](https://github.com/f5vmr/pl_PL) | `pl_PL` | none stated |
+| [Slovenian](https://github.com/s58DB/svxlink-sounds-sl_SI-16k-18.03.1) | `sl_SI` | none stated |
+| [Spanish, EA5GVK](https://github.com/ea5gvk/es_ES) | `es_ES` | none stated |
+
+Do you know of a voice that is missing? Tell us under [Issues](../../issues).
+
 ## How updates work
 
 A node checks here by itself. When there is a new version, **Admin → Updates** shows it, and you install it with one click. If a new version fails to start, the node automatically goes back to the previous one.
@@ -123,6 +155,38 @@ Imagen är liten (cirka 1,8 GB) och **växer till att fylla hela kortet av sig s
 > Om din anropssignal är helt ny för reflektorn kan den vänta tills reflektorns ägare godkänner dess certifikat — den ansluter av sig själv när det är gjort.
 
 Det var allt. Sedan kan du öppna dashboarden när som helst för att ändra inställningar, se vilka som är på luften, uppdatera mjukvaran (**Admin → Updates**), lägga till fler dashboard-inloggningar eller slå på SSH (**Security**).
+
+## Röster på andra språk
+
+Rösten är det som SvxLink säger i luften. Engelska och svenska finns redan på noden.
+
+**Färdiga att använda.** Tryck på namnet för att ladda ner filen. Packa inte upp den. Ladda upp den i dashboarden på sidan **Utseende**, under **SvxLinks röst**.
+
+| Röst | Gjord av | Licens |
+|---|---|---|
+| [Engelska (USA), Heather](https://github.com/sa7aux/svxdash/releases/download/voices/en_US.zip) | [sm0svx](https://github.com/sm0svx/svxlink-sounds-en_US-heather) | GPL-2.0 |
+| [Engelska (USA), Laura](https://github.com/sa7aux/svxdash/releases/download/voices/en_US-laura.zip) | [OpenRepeater](https://github.com/OpenRepeater/svxlink-sounds-en_US-laura) | GPL-2.0 |
+| [Italienska, Chiara](https://github.com/sa7aux/svxdash/releases/download/voices/it_IT.zip) | [dl1hrc](https://github.com/dl1hrc/svxlink-sounds-it_IT-chiara) | Free to use for SvxLink users |
+| [Portugisiska](https://github.com/sa7aux/svxdash/releases/download/voices/pt_PT.zip) | [HamTetra-CT](https://github.com/HamTetra-CT/svxlink-pt_PT) | GPL-3.0 |
+| [Ryska, Milana](https://github.com/sa7aux/svxdash/releases/download/voices/ru_RU.zip) | [circool](https://github.com/circool/svxlink-sounds-ru_RU-milana) | MIT |
+| [Svenska, Elin](https://github.com/sa7aux/svxdash/releases/download/voices/sv_SE.zip) | [sm0svx](https://github.com/sm0svx/svxlink-sounds-sv_SE-elin) | GPL-2.0 |
+
+**Fler röster.** De här ligger hos dem som har gjort dem, och deras villkor gäller. Tryck på **Code → Download ZIP** där och ladda upp filen som den är. Det kräver SVXDash 2027.01.01.13 eller nyare.
+
+| Röst | Kod | Licens |
+|---|---|---|
+| [Brasiliansk portugisiska, få ljud](https://github.com/py1tcm/svxlink-sounds-pt_BR-Francisca) | `pt_BR` | ingen angiven |
+| [Engelska (Australien), Natasha](https://github.com/f5vmr/en_AU) | `en_AU` | GPL-2.0 |
+| [Franska, Agnès](https://github.com/F8ASB/fr_FR_Agnes) | `fr_FR` | ingen angiven |
+| [Franska, Kanada](https://github.com/RadioamateursduFjord/svxlink-sounds-qc_QC) | `fr_CA` | ingen angiven |
+| [Tyska, Kerryl](https://github.com/SP0DZ/hotspot.fm-germany.sounds) | `de_DE` | begränsad, den som gjort den vill ha ett QSL-kort |
+| [Tyska, Petra](https://github.com/dl1hrc/svxlink-sounds-de_DE-petra) | `de_DE` | bara om du har köpt Linguatec Voice Reader |
+| [Italienska](https://github.com/IU4QRW/svxlink-sounds-it_IT) | `it_IT` | ingen angiven |
+| [Polska](https://github.com/f5vmr/pl_PL) | `pl_PL` | ingen angiven |
+| [Slovenska](https://github.com/s58DB/svxlink-sounds-sl_SI-16k-18.03.1) | `sl_SI` | ingen angiven |
+| [Spanska, EA5GVK](https://github.com/ea5gvk/es_ES) | `es_ES` | ingen angiven |
+
+Känner du till en röst som saknas? Berätta under [Issues](../../issues).
 
 ## Så fungerar uppdateringar
 
